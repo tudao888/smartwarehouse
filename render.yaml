@@ -4,7 +4,7 @@ services:
     runtime: node
     rootDir: backend
     plan: free
-    buildCommand: npm_config_build_from_source=sqlite3 npm install
+    buildCommand: npm install && npm_config_build_from_source=sqlite3 npm rebuild sqlite3
     startCommand: npm start
     healthCheckPath: /api/v1
     envVars:
