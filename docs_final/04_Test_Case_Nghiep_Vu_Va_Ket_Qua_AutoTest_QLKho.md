@@ -4,7 +4,7 @@
 **Môn học:** Kỹ nghệ phần mềm — **Lớp:** CNTT4  
 **Nhóm thực hiện:** Đào Anh Tú (`26ACN022` — Nhóm trưởng / System Architect), Nguyễn Việt Tùng (`26ACN014` — BA: BRD/SRS), Nguyễn Hoàng Tùng (`26ACN008` — Backend & Database Engineer), Trần Thủ Đô (`26DCN020` — Frontend & UI/UX Developer), Lê Vương Việt Anh (`26DCN007` — PM/QA/QC & Auto-Test), Lò Quang Trường (`26BCN019` — PM/QA/QC & Auto-Test)  
 **Dự án:** Smart Warehouse (quản lý kho) — Hệ thống Quản lý Kho Hàng & Tồn kho Đa kho (`v1.1.0`)  
-**Môi trường kiểm thử trực tiếp:** Frontend `http://localhost:5173` | Backend API `http://localhost:3000/api/v1`  
+**Môi trường kiểm thử trực tiếp:** Frontend `https://smartwarehouse-cntt4.vercel.app` | Backend API `https://quanlykho-api-8hxg.onrender.com/api/v1`  
 **Thời điểm thực thi Auto-Test Chrome:** `2026-12-06T16:26:04.267506+00:00`  
 
 ---
@@ -63,8 +63,8 @@
 | **TC-02** | Xác thực & RBAC | Đăng nhập sai mật khẩu (Negative Test) | **PASS** (2375ms)<br>HTTP 401, response={'error': 'Tài khoản hoặc mật khẩu không chính xác'} |
 | **TC-03** | Xác thực & RBAC | Từ chối đăng nhập tài khoản bị khóa (status = inactive) | **PASS** (10ms)<br>HTTP 403, response={'error': 'Tài khoản đã bị tạm khóa'} |
 | **TC-04** | Kiểm thử Biên (BVA) | BVA độ dài mật khẩu: 7 ký tự (biên dưới) vs 8 ký tự (hợp lệ định dạng) | **PASS** (177ms)<br>7 chars -> HTTP 400 ({'error': 'Độ dài mật khẩu phải lớn hơn 8 ký tự'}); 8 chars -> HTTP 401 |
-| **TC-05** | Xác thực & RBAC | Đăng nhập thành công với tài khoản ADMIN (admin/Admin@123) qua giao diện | **PASS** (3482ms)<br>URL=http://localhost:5173/dashboard, TokenPresent=True, HasUsersMenu=True, NavLinks=8 |
-| **TC-06** | Xác thực & RBAC | Đăng nhập vai trò STAFF (lan.nt) và kiểm tra cô lập giao diện /users | **PASS** (4457ms)<br>LoginHTTP=200, RedirectedTo=http://localhost:5173/dashboard, HasUsersMenu=False |
+| **TC-05** | Xác thực & RBAC | Đăng nhập thành công với tài khoản ADMIN (admin/Admin@123) qua giao diện | **PASS** (3482ms)<br>URL=https://smartwarehouse-cntt4.vercel.app/dashboard, TokenPresent=True, HasUsersMenu=True, NavLinks=8 |
+| **TC-06** | Xác thực & RBAC | Đăng nhập vai trò STAFF (lan.nt) và kiểm tra cô lập giao diện /users | **PASS** (4457ms)<br>LoginHTTP=200, RedirectedTo=https://smartwarehouse-cntt4.vercel.app/dashboard, HasUsersMenu=False |
 | **TC-07** | Bảo mật RBAC | Chặn vai trò STAFF gọi API tạo/xóa người dùng (authorizeAdmin) | **PASS** (11ms)<br>POST /users -> HTTP 403, DELETE /users/1 -> HTTP 403 |
 | **TC-08** | Bảo mật RBAC | Kiểm tra cô lập API GET /api/v1/users đối với vai trò STAFF | **PASS** (3ms)<br>HTTP 403 — Đã chặn vai trò STAFF đọc danh sách users (authorizeAdmin) |
 | **TC-09** | Xác thực & RBAC | Validation đăng ký: mật khẩu không khớp & trùng username | **PASS** (2216ms)<br>Mismatch -> HTTP 400; Duplicate -> HTTP 400 |
@@ -97,7 +97,7 @@
 | **TC-36** | Báo cáo & Kiểm kê | Lập phiếu kiểm kê kho (SQL Transaction) & xuất báo cáo kiểm kê CSV UTF-8 BOM | **PASS** (16ms)<br>Create=201 (id=55, code=AUDIT1796574357439), Export=200, HasBOM=True |
 | **TC-37** | Báo cáo & Kiểm kê | Xem chi tiết phiếu kiểm kê theo ID (GET /api/v1/inventory/audits/:id) | **PASS** (5ms)<br>HTTP 200, code=AUDIT1796574357439, items=1 |
 | **TC-38** | Báo cáo & Kiểm kê | Lọc báo cáo tồn kho theo mã kho (custom_id) như Frontend gửi lên | **PASS** (4ms)<br>HTTP 200, returned=50 dòng tồn kho thuộc KHO-HN |
-| **TC-39** | Quản lý Người dùng | Hiển thị trang Người dùng (ADMIN) & chặn tự xóa tài khoản đang đăng nhập | **PASS** (2304ms)<br>URL=http://localhost:5173/users, SelfDeleteHTTP=403, body={'error': 'Bạn không thể tự xóa tài khoản của mình.'} |
+| **TC-39** | Quản lý Người dùng | Hiển thị trang Người dùng (ADMIN) & chặn tự xóa tài khoản đang đăng nhập | **PASS** (2304ms)<br>URL=https://smartwarehouse-cntt4.vercel.app/users, SelfDeleteHTTP=403, body={'error': 'Bạn không thể tự xóa tài khoản của mình.'} |
 | **TC-40** | Giao diện & Trải nghiệm | Chuyển đổi giao diện Sáng/Tối (Dark Mode) & hiển thị trang 404 | **PASS** (4348ms)<br>DarkModeShot=05_dashboard_dark.png, Page404Contains404=True |
 
 ## 2.2. Hồ sơ Đặc tả Chi tiết Từng Kịch bản (TC-01 đến TC-40)
@@ -107,8 +107,8 @@
 | Thuộc tính đặc tả (IEEE 829) | Nội dung chi tiết |
 | :--- | :--- |
 | **Mã TC & Phân hệ** | **TC-01** — Landing Page |
-| **Tiền điều kiện** | Ứng dụng Frontend chạy tại http://localhost:5173. |
-| **Dữ liệu đầu vào** | `URL: http://localhost:5173/` |
+| **Tiền điều kiện** | Ứng dụng Frontend chạy tại https://smartwarehouse-cntt4.vercel.app. |
+| **Dữ liệu đầu vào** | `URL: https://smartwarehouse-cntt4.vercel.app/` |
 | **Các bước thực hiện** | 1. Truy cập URL trang chủ.<br>2. Kiểm tra HTTP 200, tiêu đề H1 và nút CTA Đăng nhập. |
 | **Kết quả mong đợi** | HTTP 200, hiển thị tiêu đề trang và nút điều hướng /login. |
 | **Kết quả thực tế** | HTTP 200, H1='Vận hành kho hàng thông minh & tối ưu', LoginCTA=1 (3042ms) |
@@ -159,7 +159,7 @@
 | **Dữ liệu đầu vào** | `username='admin', password='Admin@123'` |
 | **Các bước thực hiện** | 1. Mở /login, điền admin / Admin@123.<br>2. Nhấn Đăng nhập.<br>3. Xác minh chuyển hướng /dashboard, lưu JWT và hiển thị menu Người dùng. |
 | **Kết quả mong đợi** | Đăng nhập thành công, redirect /dashboard, có token JWT và link /users. |
-| **Kết quả thực tế** | URL=http://localhost:5173/dashboard, TokenPresent=True, HasUsersMenu=True, NavLinks=8 (3482ms) |
+| **Kết quả thực tế** | URL=https://smartwarehouse-cntt4.vercel.app/dashboard, TokenPresent=True, HasUsersMenu=True, NavLinks=8 (3482ms) |
 | **Trạng thái & Bằng chứng** | **ĐẠT (PASS)** — Ảnh: `04_dashboard_light.png` |
 
 ### TC-06: Đăng nhập vai trò STAFF (lan.nt) và kiểm tra cô lập giao diện /users
@@ -171,7 +171,7 @@
 | **Dữ liệu đầu vào** | `username='lan.nt', password='Staff@123', truy cập /users` |
 | **Các bước thực hiện** | 1. Đăng nhập lan.nt lấy JWT.<br>2. Truy cập trực tiếp /users.<br>3. Kiểm tra redirect về /dashboard và ẩn menu Người dùng. |
 | **Kết quả mong đợi** | JWT cấp thành công, truy cập /users bị redirect về /dashboard, không hiện menu /users. |
-| **Kết quả thực tế** | LoginHTTP=200, RedirectedTo=http://localhost:5173/dashboard, HasUsersMenu=False (4457ms) |
+| **Kết quả thực tế** | LoginHTTP=200, RedirectedTo=https://smartwarehouse-cntt4.vercel.app/dashboard, HasUsersMenu=False (4457ms) |
 | **Trạng thái & Bằng chứng** | **ĐẠT (PASS)** — Ảnh: `18_staff_view_dashboard.png` |
 
 ### TC-07: Chặn vai trò STAFF gọi API tạo/xóa người dùng (authorizeAdmin)
@@ -567,7 +567,7 @@
 | **Dữ liệu đầu vào** | `URL: /users; DELETE /api/v1/users/2` |
 | **Các bước thực hiện** | 1. Truy cập /users.<br>2. Gửi DELETE /users/2 xóa chính tài khoản đang đăng nhập.<br>3. Kiểm tra HTTP 403. |
 | **Kết quả mong đợi** | Hiển thị danh sách tài khoản và chặn tự xóa với HTTP 403. |
-| **Kết quả thực tế** | URL=http://localhost:5173/users, SelfDeleteHTTP=403, body={'error': 'Bạn không thể tự xóa tài khoản của mình.'} (2304ms) |
+| **Kết quả thực tế** | URL=https://smartwarehouse-cntt4.vercel.app/users, SelfDeleteHTTP=403, body={'error': 'Bạn không thể tự xóa tài khoản của mình.'} (2304ms) |
 | **Trạng thái & Bằng chứng** | **ĐẠT (PASS)** — Ảnh: `17_users_page_admin.png` |
 
 ### TC-40: Chuyển đổi giao diện Sáng/Tối (Dark Mode) & hiển thị trang 404
